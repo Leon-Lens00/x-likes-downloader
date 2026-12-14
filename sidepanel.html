@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>X Likes Downloader</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div><h1>X Likes Downloader</h1><p id="status">Cargando…</p></div>
+        <span>v1.4</span>
+      </header>
+
+      <section class="metrics">
+        <div><strong id="pending">0</strong><small>Pendientes</small></div>
+        <div><strong id="active">0</strong><small>Activas</small></div>
+        <div><strong id="completed">0</strong><small>Listas</small></div>
+        <div><strong id="failed">0</strong><small>Fallidas</small></div>
+      </section>
+
+      <section class="panel summary">
+        <div><strong id="rate">0/min</strong><small>Ritmo reciente</small></div>
+        <div><strong id="eta">—</strong><small>Tiempo estimado</small></div>
+      </section>
+
+      <section class="panel actions">
+        <button id="queueToggle">Pausar cola</button>
+        <button id="retry">Reintentar fallidas</button>
+        <button id="repair">Auditar y reparar</button>
+        <button id="startImport">Importar historial</button>
+        <button id="pauseImport">Pausar importación</button>
+        <button id="diagnostics">Exportar diagnóstico</button>
+      </section>
+
+      <section class="panel">
+        <h2>Historial y cola</h2>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Buscar ID, archivo o error">
+          <select id="statusFilter">
+            <option value="all">Todos los estados</option>
+            <option value="pending">Pendientes</option>
+            <option value="downloading">Descargando</option>
+            <option value="completed">Completados</option>
+            <option value="failed">Fallidos</option>
+          </select>
+          <select id="typeFilter">
+            <option value="all">Todos los tipos</option>
+            <option value="image">Imágenes</option>
+            <option value="video">Videos</option>
+            <option value="gif">GIF</option>
+            <option value="stream">HLS</option>
+          </select>
+        </div>
+        <ol id="jobs" class="jobs"></ol>
+      </section>
+    </main>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

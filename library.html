@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biblioteca · X Likes Downloader</title>
+    <link rel="stylesheet" href="library.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="icon-128.png" alt="">
+          <div><strong>X Likes</strong><span>Biblioteca</span></div>
+        </div>
+        <button id="allSections" class="section-link active" type="button">
+          <span>Todas las secciones</span><small id="allCount">0</small>
+        </button>
+        <div class="section-heading"><span>Secciones</span><small id="sectionCount">0</small></div>
+        <nav id="sections" class="sections" aria-label="Secciones guardadas"></nav>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div><h1>Biblioteca</h1><p>Explorá y abrí el contenido que guardaste desde X.</p></div>
+          <button id="refreshLibrary" class="secondary" type="button">Actualizar</button>
+        </header>
+
+        <section class="toolbar" aria-label="Filtros de biblioteca">
+          <input id="librarySearch" type="search" placeholder="Buscar sección, autor, ID o archivo">
+          <select id="typeFilter" aria-label="Filtrar por tipo">
+            <option value="all">Todos los tipos</option>
+            <option value="image">Imágenes</option>
+            <option value="video">Videos</option>
+            <option value="gif">GIF</option>
+            <option value="stream">HLS</option>
+          </select>
+          <select id="statusFilter" aria-label="Filtrar por estado">
+            <option value="all">Todos los estados</option>
+            <option value="completed">Guardados</option>
+            <option value="pending">Pendientes</option>
+            <option value="downloading">Descargando</option>
+            <option value="retrying">Reintentando</option>
+            <option value="failed">Fallidos</option>
+          </select>
+          <select id="sortOrder" aria-label="Ordenar resultados">
+            <option value="newest">Más recientes</option>
+            <option value="oldest">Más antiguos</option>
+          </select>
+        </section>
+
+        <section id="groupFilters" class="group-filters" aria-label="Grupos visibles">
+          <strong>Grupos visibles</strong>
+          <div id="groupFilterList" class="group-filter-list"></div>
+          <button id="newGroup" class="secondary" type="button">Nuevo grupo</button>
+        </section>
+
+        <section id="webSyncPanel" class="web-sync-panel" aria-label="Sincronizar Me gusta desde X">
+          <div class="web-sync-copy">
+            <strong>Sync Web sin API</strong>
+            <p id="webSyncStatus">Detectá likes nuevos desde tu sesión web de X.</p>
+          </div>
+          <div class="web-sync-actions">
+            <label>
+              Máximo
+              <input id="webSyncLimit" type="number" min="0" step="100" value="500">
+            </label>
+            <button id="startWebSync" type="button">Escanear likes</button>
+            <button id="pauseWebSync" class="secondary" type="button">Pausar</button>
+          </div>
+          <div id="webSyncPending" class="web-sync-pending" aria-live="polite"></div>
+        </section>
+
+        <section class="results-heading">
+          <div><h2 id="currentSection">Todas las secciones</h2><p id="libraryStatus">Cargando contenido…</p></div>
+          <strong id="itemCount">0 elementos</strong>
+        </section>
+        <section id="items" class="items" aria-live="polite"></section>
+        <button id="loadMore" class="load-more secondary" type="button">Cargar más</button>
+      </main>
+    </div>
+    <dialog id="groupDialog" class="group-dialog">
+      <form id="groupForm" method="dialog">
+        <h2 id="groupDialogTitle">Nuevo grupo</h2>
+        <p>El nombre se mostrará en el selector y en la Biblioteca.</p>
+        <input id="groupName" type="text" maxlength="40" placeholder="Nombre del grupo" required>
+        <div class="group-dialog-actions">
+          <button id="cancelGroup" class="secondary" type="button">Cancelar</button>
+          <button id="saveGroup" type="submit">Guardar</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="library.js"></script>
+  </body>
+</html>

@@ -1,0 +1,151 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  background: #080b10;
+  color: #f5f7fa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 390px;
+  max-width: 390px;
+}
+
+main {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+header,
+.section-title,
+.toggle-row {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+h1, h2, p { margin: 0; }
+h1 { font-size: 18px; }
+h2 { font-size: 14px; }
+p, small { color: #8b98a5; font-size: 12px; }
+#status.error, #importStatus.error { color: #ff7a8a; }
+
+.version {
+  background: #14283a;
+  border: 1px solid #1d9bf0;
+  border-radius: 999px;
+  color: #7ac7ff;
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.metrics div,
+.panel {
+  background: #11161d;
+  border: 1px solid #232c36;
+  border-radius: 14px;
+}
+
+.metrics div {
+  display: grid;
+  gap: 2px;
+  padding: 10px;
+  text-align: center;
+}
+
+.metrics strong { font-size: 18px; }
+.metrics span { color: #8b98a5; font-size: 10px; }
+
+.panel {
+  display: grid;
+  gap: 12px;
+  padding: 13px;
+}
+
+.settings label,
+fieldset {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.toggle-row span { display: grid; gap: 2px; }
+.toggle-row input { width: 18px; height: 18px; }
+
+fieldset {
+  border: 0;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+}
+
+legend { color: #8b98a5; margin-bottom: 7px; }
+fieldset label { align-items: center; display: flex; }
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+select {
+  background: #080b10;
+  border: 1px solid #34404c;
+  border-radius: 9px;
+  color: inherit;
+  outline: none;
+  padding: 9px;
+}
+
+input:focus, select:focus { border-color: #1d9bf0; }
+
+.actions { display: grid; gap: 8px; }
+.two-columns { grid-template-columns: 1fr 1fr; }
+
+button {
+  background: #1d9bf0;
+  border: 1px solid #1d9bf0;
+  border-radius: 9px;
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 9px 10px;
+}
+
+button.secondary { background: transparent; border-color: #34404c; }
+button.compact { padding: 5px 9px; }
+button:disabled { cursor: default; opacity: 0.4; }
+
+.progress {
+  background: #080b10;
+  border-radius: 999px;
+  height: 5px;
+  overflow: hidden;
+}
+
+.progress span {
+  background: #1d9bf0;
+  display: block;
+  height: 100%;
+  transition: width 180ms ease;
+  width: 0;
+}
+
+.failure-list {
+  color: #ff9ba7;
+  font-size: 11px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.failure-list li + li { margin-top: 5px; }

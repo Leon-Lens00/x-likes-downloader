@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "114",
+  "name": "X Likes Downloader",
+  "description": "Organiza imágenes, videos y GIF de X en secciones dentro de Descargas.",
+  "version": "1.4.0",
+  "permissions": [
+    "downloads",
+    "storage",
+    "unlimitedStorage",
+    "activeTab",
+    "alarms",
+    "idle",
+    "notifications",
+    "sidePanel"
+  ],
+  "optional_permissions": [
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://pbs.twimg.com/*",
+    "https://video.twimg.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "128": "icon-128.png"
+  },
+  "action": {
+    "default_title": "X Likes Downloader",
+    "default_popup": "popup.html",
+    "default_icon": "icon-128.png"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["icon-128.png"],
+      "matches": ["https://x.com/*", "https://twitter.com/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "interceptor.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "core.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

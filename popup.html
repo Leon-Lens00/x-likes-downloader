@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>X Likes Downloader</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>X Likes Downloader</h1>
+          <p id="status">Cargando estado…</p>
+        </div>
+        <span class="version">1.4</span>
+      </header>
+
+      <section class="metrics" aria-label="Estado de descargas">
+        <div><strong id="pendingCount">0</strong><span>Pendientes</span></div>
+        <div><strong id="activeCount">0</strong><span>Activas</span></div>
+        <div><strong id="completedCount">0</strong><span>Listas</span></div>
+        <div><strong id="failedCount">0</strong><span>Fallidas</span></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <h2>Cola de descargas</h2>
+          <button id="queueToggle" class="compact secondary" type="button">Pausar</button>
+        </div>
+        <div class="actions two-columns">
+          <button id="retryFailed" class="secondary" type="button">Reintentar fallidas</button>
+          <button id="clearCompleted" class="secondary" type="button">Limpiar completadas</button>
+        </div>
+        <div class="actions two-columns">
+          <button id="repairDownloads" class="secondary" type="button">Auditar archivos</button>
+          <button id="openPanel" class="secondary" type="button">Abrir panel completo</button>
+        </div>
+        <ul id="failureList" class="failure-list" hidden></ul>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <div>
+            <h2>Me gusta existentes</h2>
+            <p id="importStatus">Sin importación activa</p>
+          </div>
+        </div>
+        <div class="progress"><span id="importProgress"></span></div>
+        <div class="actions two-columns">
+          <button id="startImport" type="button">Importar historial</button>
+          <button id="pauseImport" class="secondary" type="button">Pausar importación</button>
+        </div>
+        <div class="actions two-columns">
+          <label>Máximo de publicaciones<input id="importLimit" type="number" min="0" step="100" placeholder="0 = sin límite"></label>
+          <label>Desde la fecha<input id="importSinceDate" type="date"></label>
+        </div>
+      </section>
+
+      <section class="panel settings">
+        <label class="toggle-row">
+          <span><strong>Importación histórica</strong><small>Descargar multimedia al importar Me gusta anteriores</small></span>
+          <input id="enabled" type="checkbox">
+        </label>
+
+        <label>
+          Carpeta dentro de Descargas
+          <input id="folder" type="text" maxlength="120" placeholder="X-Likes">
+        </label>
+
+        <label>
+          Nombre de archivo
+          <input id="filenameTemplate" type="text" maxlength="120" placeholder="{id}-{index}">
+          <small>Variables: {date}, {handle}, {author}, {id}, {type}, {index}</small>
+        </label>
+
+        <fieldset>
+          <legend>Contenido</legend>
+          <label><input id="downloadImages" type="checkbox"> Imágenes</label>
+          <label><input id="downloadVideos" type="checkbox"> Videos</label>
+          <label><input id="downloadGifs" type="checkbox"> GIF real (requiere helper)</label>
+        </fieldset>
+
+        <label class="toggle-row">
+          <span><strong>Evitar duplicados globales</strong><small>Una sola copia aunque aparezca en posts distintos</small></span>
+          <input id="globalDedupe" type="checkbox">
+        </label>
+        <label class="toggle-row">
+          <span><strong>Descargar cuando estés inactivo</strong><small>La cola espera mientras usás el equipo</small></span>
+          <input id="downloadWhenIdle" type="checkbox">
+        </label>
+        <label class="toggle-row">
+          <span><strong>Horario nocturno</strong><small>Procesar la cola solo dentro del horario indicado</small></span>
+          <input id="scheduleEnabled" type="checkbox">
+        </label>
+        <div class="actions two-columns">
+          <label>Desde<input id="scheduleStart" type="time"></label>
+          <label>Hasta<input id="scheduleEnd" type="time"></label>
+        </div>
+        <label class="toggle-row">
+          <span><strong>Notificaciones</strong><small>Finalización, pausas y errores importantes</small></span>
+          <input id="notificationsEnabled" type="checkbox">
+        </label>
+
+        <div class="actions two-columns">
+          <button id="enableNative" class="secondary" type="button">Activar helper nativo</button>
+          <button id="testNative" class="secondary" type="button">Probar helper</button>
+        </div>
+
+        <div class="actions two-columns">
+          <button id="save" type="button">Guardar ajustes</button>
+          <button id="openFolder" class="secondary" type="button">Abrir Descargas</button>
+        </div>
+        <button id="exportDiagnostics" class="secondary" type="button">Exportar diagnóstico</button>
+        <div class="actions two-columns">
+          <button id="exportBackup" class="secondary" type="button">Exportar respaldo</button>
+          <button id="importBackup" class="secondary" type="button">Importar respaldo</button>
+          <input id="backupFile" type="file" accept="application/json,.json" hidden>
+        </div>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
