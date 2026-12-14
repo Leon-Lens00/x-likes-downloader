@@ -1,6 +1,14 @@
-# X Likes Downloader 1.3
+# X Likes Downloader
 
-Extensión privada para Brave, Chrome y Edge que organiza el contenido multimedia de X en secciones dentro de Descargas.
+Extensión Manifest V3 para Brave, Chrome y Edge que guarda imágenes, videos y GIF de X (Twitter) y los organiza en secciones dentro de Descargas. Incluye importación masiva del historial de Me gusta con cola persistente, panel lateral, biblioteca y respaldo.
+
+**Versión:** 1.4.0 · **Tecnologías:** JavaScript sin compilar, IndexedDB, `chrome.downloads`, Native Messaging (C#) · **Tests:** 62 con `node:test`
+
+| Biblioteca | Panel lateral |
+|---|---|
+| ![Biblioteca](docs/capturas/biblioteca.png) | ![Panel lateral](docs/capturas/panel-lateral.png) |
+
+<sub>Capturas de la interfaz real sin contenido descargado.</sub>
 
 ## Contenido compatible
 
@@ -64,7 +72,7 @@ De forma predeterminada, los GIF animados se generan a 15 FPS, con un ancho máx
 
 Requisitos:
 
-- `yt-dlp.exe` y `ffmpeg.exe` disponibles en `PATH`.
+- Windows, con `yt-dlp.exe` y `ffmpeg.exe` disponibles en `PATH` (el helper y su instalador son para Windows).
 - El ID mostrado por Brave para la extensión cargada.
 
 Instalación:
@@ -103,7 +111,7 @@ Para descargas sin diálogo, desactivá la opción del navegador que pregunta d�
 
 ## Verificación
 
-```powershell
+```bash
 npm test
 ```
 
@@ -112,3 +120,7 @@ No existe ni se necesita un paso de compilación para la extensión.
 ## Origen
 
 Código reconstruido el 13/12/2026 a partir del historial de desarrollo con Codex, porque no se conservó la carpeta original. Los 62 tests pasan. El icono se redibujó con el mismo diseño y la versión de `package.json` se igualó a la del manifest.
+
+## Licencia
+
+[MIT](LICENSE).
